@@ -14,17 +14,26 @@ Neither keeps its own list of commands or keys. Both read what your zellij insta
 ## Requirements
 
 - zellij 0.44 or later (older versions may work; untested)
-- bash, awk, less
+- bash 4 or later, awk, less. macOS ships bash 3.2, so install a newer one (`brew install bash`).
 - [fzf](https://github.com/junegunn/fzf) for `zj-cmd`
 
 ## Install
 
-Put both scripts on the `PATH` that zellij sees:
+1. Put both scripts in a folder on your `PATH`:
 
-```sh
-git clone https://github.com/tzeitim/zj-cmd.git ~/src/zj-cmd
-ln -s ~/src/zj-cmd/bin/zj-cmd ~/src/zj-cmd/bin/zj-keybinds ~/.local/bin/
-```
+   ```sh
+   git clone https://github.com/tzeitim/zj-cmd.git ~/src/zj-cmd
+   mkdir -p ~/.local/bin
+   ln -s ~/src/zj-cmd/bin/zj-cmd ~/src/zj-cmd/bin/zj-keybinds ~/.local/bin/
+   ```
+
+   If `~/.local/bin` is not on your `PATH` yet, add it in your shell's rc file.
+
+2. Start a new zellij session. A session keeps the `PATH` it started with, so an old session does not find the scripts.
+
+3. Check that it works before you bind keys. In a pane inside the new session, run `zj-cmd`. You should see the fzf list of actions.
+
+4. Bind the keys, as shown below.
 
 Bind them in your `config.kdl`. This works with any setup: `Alt x` opens the command prompt and `Alt /` the cheat sheet, from every mode except Locked. Neither key is taken by zellij's defaults.
 
@@ -48,7 +57,11 @@ keybinds {
 }
 ```
 
-If zellij can't find the scripts, use the absolute path in `Run`. zellij uses the `PATH` of the shell that started the session.
+If a key does nothing:
+
+- The pane closes at once on an error, because of `close_on_exit true`. Remove that line to see the error.
+- If the error is "command not found", use the absolute path in `Run`, for example `Run "/home/you/.local/bin/zj-cmd"`.
+- On macOS, the terminal must send Option as Alt (Meta) for `Alt x` to reach zellij.
 
 ## Usage
 
