@@ -41,5 +41,5 @@ body:
     id: tests
     attributes:
       label: Test output
-      description: Output of `bash tests/check.sh` from the repo folder.
+      description: Output of `bash ~/src/zj-cmd/tests/check.sh` (use your clone path).
       render: text
