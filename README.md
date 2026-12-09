@@ -96,7 +96,24 @@ If it does not work for you, please [open an issue](https://github.com/tzeitim/z
 
 ## Demo GIF
 
-Recorded with [VHS](https://github.com/charmbracelet/vhs) in a throwaway session with its own config: `vhs demo/demo.tape`
+Recorded with [VHS](https://github.com/charmbracelet/vhs) in a throwaway session with its own config. From the repo root:
+
+```sh
+vhs demo/demo.tape
+```
+
+If vhs cannot start its browser, use the official VHS container with podman (or docker). The image has no zellij, fzf or less, so mount yours read-only. zellij is a static binary; fzf and less need only libraries that the image has.
+
+```sh
+podman run --rm --userns=keep-id --security-opt label=disable -e HOME=/tmp \
+  -v "$PWD":/vhs -w /vhs \
+  -v "$(command -v zellij)":/usr/local/bin/zellij:ro \
+  -v "$(command -v fzf)":/usr/local/bin/fzf:ro \
+  -v "$(command -v less)":/usr/local/bin/less:ro \
+  ghcr.io/charmbracelet/vhs demo/demo.tape
+```
+
+`--userns=keep-id` makes the GIF belong to you, not to root. `--security-opt label=disable` lets the container read the repo on SELinux systems such as Fedora and RHEL.
 
 ## Test
 
