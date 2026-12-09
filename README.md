@@ -86,6 +86,10 @@ If a key does nothing:
 - `zj-keybinds` reads KDL line by line, not with a full parser. It expects one `bind` per line and the 4-space indentation zellij writes. Unusual formatting may show up oddly.
 - Descriptions come straight from `zellij action --help`, mistakes included.
 
+## Problems
+
+If it does not work for you, please [open an issue](https://github.com/tzeitim/zj-cmd/issues/new?template=not-working.yml). The form asks for your versions and the error text, which is what we need to find the cause.
+
 ## Demo GIF
 
 Recorded with [VHS](https://github.com/charmbracelet/vhs) in a throwaway session with its own config: `vhs demo/demo.tape`

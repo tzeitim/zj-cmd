@@ -1,0 +1,45 @@
+name: It doesn't work for me
+description: zj-cmd or zj-keybinds does not open, shows an error, or does the wrong thing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying zj-cmd. Most problems come from the zellij session not finding the scripts or fzf, or from an old bash. The answers below let us tell which.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you pressed, what you expected, what you saw. "Nothing happens" is a useful answer too.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        Run this in a pane inside zellij and paste the output:
+        `uname -sr; zellij --version; bash --version | head -1; fzf --version; command -v zj-cmd zj-keybinds fzf`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: direct
+    attributes:
+      label: Output when run by hand
+      description: In a normal pane inside zellij, run `zj-cmd --list | head -3`, then `zj-cmd` and `zj-keybinds`. Paste any error text.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: keybind
+    attributes:
+      label: Your keybind
+      description: The `bind` lines for zj-cmd and zj-keybinds from your config.kdl, and the path of that file (`zellij setup --check` prints it).
+      render: kdl
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test output
+      description: Output of `bash tests/check.sh` from the repo folder.
+      render: text
