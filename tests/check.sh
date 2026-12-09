@@ -9,6 +9,8 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 list=$(bin/zj-cmd --list)
 grep -q $'^new-pane\t' <<< "$list" || fail "zj-cmd --list lacks new-pane"
 grep -q $'^close-pane\tClose the focused pane' <<< "$list" || fail "zj-cmd --list lacks close-pane description"
+grep -q $'^toggle-pane-pinned\tToggle pane pinned$' <<< "$list" || fail "zj-cmd --list lacks fallback description"
+! grep -q $'\t$' <<< "$list" || fail "zj-cmd --list has an empty description"
 
 # zj-cmd: required args come from each action's USAGE line
 [[ "$(bin/zj-cmd --args rename-tab)" == NAME ]] || fail "rename-tab should need NAME"
