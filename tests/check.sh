@@ -14,6 +14,7 @@ grep -q $'^toggle-pane-pinned\tToggle pane pinned$' <<< "$list" || fail "zj-cmd 
 
 # zj-cmd: required args come from each action's USAGE line
 [[ "$(bin/zj-cmd --args rename-tab)" == NAME ]] || fail "rename-tab should need NAME"
+[[ "$(bin/zj-cmd --args toggle-pane-borderless)" == "--pane-id PANE_ID" ]] || fail "toggle-pane-borderless should need --pane-id"
 [[ -z "$(bin/zj-cmd --args new-pane)" ]] || fail "new-pane should need no args"
 [[ -z "$(bin/zj-cmd --args close-pane)" ]] || fail "close-pane should need no args"
 

@@ -23,11 +23,14 @@ actions() {
     '
 }
 
-# Required positional args from the help's USAGE line: "rename-tab [OPTIONS] <NAME>" -> NAME.
-# Options and optional args ("[-- <COMMAND>...]") are skipped.
+# Required args from the help's USAGE line: "rename-tab [OPTIONS] <NAME>" -> NAME,
+# "--pane-id <PANE_ID>" -> "--pane-id PANE_ID". Optional ones ("[-- <COMMAND>...]") are skipped.
 required_args() {
     zellij action "$1" --help 2>/dev/null | awk '/^USAGE:/ { getline
-        for (i = 1; i <= NF; i++) if ($i ~ /^<[A-Z_]+>$/) print substr($i, 2, length($i) - 2)
+        for (i = 1; i <= NF; i++) if ($i ~ /^<[A-Z_]+>$/) {
+            a = substr($i, 2, length($i) - 2)
+            print ($(i - 1) ~ /^--/ ? $(i - 1) " " a : a)
+        }
         exit }'
 }
 
@@ -42,9 +45,11 @@ pick=$(actions | fzf --delimiter='\t' --prompt='zellij action> ' \
 # Ask for each required argument; an empty answer opens the full editable line instead.
 action=${pick%%$'\t'*}
 line=$action
-for arg in $(required_args "$action"); do
-    read -e -r -p "$action $arg: " val
+mapfile -t args < <(required_args "$action")
+for arg in "${args[@]}"; do
+    read -e -r -p "$action ${arg##* }: " val
     [[ -n "$val" ]] || { line=$action; break; }
+    [[ "$arg" == --* ]] && line+=" ${arg% *}"  # keep the flag, e.g. --pane-id
     line+=" $(printf %q "$val")"
 done
 [[ "$line" != "$action" ]] || read -e -r -i "$action " -p "zellij action " line
