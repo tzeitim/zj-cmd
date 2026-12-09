@@ -24,18 +24,22 @@ Neither keeps its own list of commands or keys. Both read what your zellij insta
    ```sh
    git clone https://github.com/tzeitim/zj-cmd.git ~/src/zj-cmd
    mkdir -p ~/.local/bin
-   ln -s ~/src/zj-cmd/bin/zj-cmd ~/src/zj-cmd/bin/zj-keybinds ~/.local/bin/
+   ln -sf ~/src/zj-cmd/bin/zj-cmd ~/src/zj-cmd/bin/zj-keybinds ~/.local/bin/
    ```
 
-   If `~/.local/bin` is not on your `PATH` yet, add it in your shell's rc file.
+   If `~/.local/bin` is not on your `PATH` yet, add this line to your shell's rc file (for example `~/.bashrc`), then open a new terminal:
+
+   ```sh
+   export PATH="$HOME/.local/bin:$PATH"
+   ```
 
 2. Start a new zellij session. A session keeps the `PATH` it started with, so an old session does not find the scripts.
 
-3. Check that it works before you bind keys. In a pane inside the new session, run `zj-cmd`. You should see the fzf list of actions.
+3. Check that it works before you bind keys. In a pane inside the new session, run `command -v zj-cmd`. It should print the path of the script. Then run `zj-cmd`. You should see the fzf list of actions.
 
 4. Bind the keys, as shown below.
 
-Bind them in your `config.kdl`. This works with any setup: `Alt x` opens the command prompt and `Alt /` the cheat sheet, from every mode except Locked. Neither key is taken by zellij's defaults.
+Bind them in your `config.kdl`. It is usually `~/.config/zellij/config.kdl`, and `zellij setup --check` prints the path zellij uses. If the file does not exist, create it. A file with only the `keybinds` block below is valid, and zellij keeps its default bindings. This works with any setup: `Alt x` opens the command prompt and `Alt /` the cheat sheet, from every mode except Locked. Neither key is taken by zellij's defaults.
 
 ```kdl
 keybinds {
@@ -59,7 +63,7 @@ keybinds {
 
 If a key does nothing:
 
-- The pane closes at once on an error, because of `close_on_exit true`. Remove that line to see the error.
+- The pane closes at once on an error, because of `close_on_exit true`. Remove `close_on_exit true;` from the binding to see the error.
 - If the error is "command not found", use the absolute path in `Run`, for example `Run "/home/you/.local/bin/zj-cmd"`.
 - On macOS, the terminal must send Option as Alt (Meta) for `Alt x` to reach zellij.
 
@@ -97,7 +101,7 @@ Recorded with [VHS](https://github.com/charmbracelet/vhs) in a throwaway session
 ## Test
 
 ```sh
-bash tests/check.sh
+bash ~/src/zj-cmd/tests/check.sh
 ```
 
 The test runs against your installed zellij.
