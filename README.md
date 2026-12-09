@@ -54,7 +54,9 @@ If zellij can't find the scripts, use the absolute path in `Run`. zellij uses th
 
 **`zj-cmd`**
 - Type to filter the actions. The preview shows the selected action's options.
-- Enter puts the action on an editable line, for example `zellij action rename-tab ` waiting for the name.
+- Enter asks for each argument the action needs, for example `rename-tab NAME:`, then runs it.
+- Leave an argument empty to get the whole command on an editable line instead, where you can add options.
+- An action that needs no argument goes to the editable line at once, so you can add options or press Enter.
 - The floating pane hides itself before running, so `close-pane`, `new-pane` and similar act on the pane you came from.
 - If the action prints anything, such as `query-tab-names` or an error, the output opens in a floating `less`. Actions that only return the ID of what they created, like `new-pane`, don't open one.
 - `zj-cmd --list` prints the action list without fzf.

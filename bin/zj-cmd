@@ -5,6 +5,7 @@
 #
 #   zj-cmd          pick, edit, run
 #   zj-cmd --list   print "<action>\t<description>" and exit
+#   zj-cmd --args ACTION   print the required arguments of ACTION, one per line
 set -euo pipefail
 
 actions() {
@@ -17,14 +18,31 @@ actions() {
     '
 }
 
+# Required positional args from the help's USAGE line: "rename-tab [OPTIONS] <NAME>" -> NAME.
+# Options and optional args ("[-- <COMMAND>...]") are skipped.
+required_args() {
+    zellij action "$1" --help 2>/dev/null | awk '/^USAGE:/ { getline
+        for (i = 1; i <= NF; i++) if ($i ~ /^<[A-Z_]+>$/) print substr($i, 2, length($i) - 2)
+        exit }'
+}
+
 if [[ "${1-}" == "--list" ]]; then actions; exit 0; fi
+if [[ "${1-}" == "--args" ]]; then required_args "$2"; exit 0; fi
 command -v fzf >/dev/null || { echo "zj-cmd: fzf not found in PATH" >&2; exit 1; }
 [[ -n "${ZELLIJ-}" ]] || { echo "zj-cmd: run me inside a zellij session" >&2; exit 1; }
 
 pick=$(actions | fzf --delimiter='\t' --prompt='zellij action> ' \
         --preview='zellij action {1} --help' --preview-window=down,60%,wrap) || exit 0
 
-read -e -r -i "${pick%%$'\t'*} " -p "zellij action " line
+# Ask for each required argument; an empty answer opens the full editable line instead.
+action=${pick%%$'\t'*}
+line=$action
+for arg in $(required_args "$action"); do
+    read -e -r -p "$action $arg: " val
+    [[ -n "$val" ]] || { line=$action; break; }
+    line+=" $(printf %q "$val")"
+done
+[[ "$line" != "$action" ]] || read -e -r -i "$action " -p "zellij action " line
 
 # Hide this floating pane first so the action targets the pane you came from.
 zellij action toggle-floating-panes

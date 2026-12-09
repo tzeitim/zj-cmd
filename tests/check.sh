@@ -10,6 +10,11 @@ list=$(bin/zj-cmd --list)
 grep -q $'^new-pane\t' <<< "$list" || fail "zj-cmd --list lacks new-pane"
 grep -q $'^close-pane\tClose the focused pane' <<< "$list" || fail "zj-cmd --list lacks close-pane description"
 
+# zj-cmd: required args come from each action's USAGE line
+[[ "$(bin/zj-cmd --args rename-tab)" == NAME ]] || fail "rename-tab should need NAME"
+[[ -z "$(bin/zj-cmd --args new-pane)" ]] || fail "new-pane should need no args"
+[[ -z "$(bin/zj-cmd --args close-pane)" ]] || fail "close-pane should need no args"
+
 # zj-keybinds: fixture config, plus defaults for the tab mode
 out=$(ZJ_KEYBINDS_CONFIG=tests/fixture.kdl ZJ_KEYBINDS_DEFAULT_MODES=tab bin/zj-keybinds)
 for want in \
